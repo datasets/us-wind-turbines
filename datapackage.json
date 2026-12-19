@@ -1,0 +1,306 @@
+{
+  "name": "us-wind-turbines",
+  "title": "Every US Wind Turbine: Location, Capacity and Size",
+  "description": "The United States has about 78,000 utility-scale wind turbines, a quarter of them in Texas. Land-based turbines in projects completed in 2025 averaged 3.8 megawatts, more than two and a half times the 1.5 megawatts of 2005, and their rotors have grown from 81 to 141 metres. Location, project, model, capacity, hub height and rotor size of every turbine, from the US Wind Turbine Database (USGS, Lawrence Berkeley National Laboratory and American Clean Power). Updated quarterly.",
+  "keywords": [
+    "wind power",
+    "wind turbines",
+    "renewable energy",
+    "electricity",
+    "USGS",
+    "united states"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "title": "Public domain (USGS data release, doi:10.5066/F7TX3DN0; no use constraints)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hoen, B.D., Diffendorfer, J.E., Rand, J.T., Kramer, L.A., Garrity, C.P., and Hunt, H.E., United States Wind Turbine Database (ver. 9.1, September 2026): U.S. Geological Survey, American Clean Power Association and Lawrence Berkeley National Laboratory data release, doi:10.5066/F7TX3DN0",
+      "path": "https://energy.usgs.gov/uswtdb/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 200,
+    "gate": {
+      "resources": {
+        "turbines": {
+          "key": "case_id",
+          "minRows": 70000
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "turbines",
+      "path": "data/us-wind-turbines.csv",
+      "title": "Every utility-scale wind turbine in the United States",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "case_id"
+        ],
+        "fields": [
+          {
+            "name": "case_id",
+            "type": "integer",
+            "description": "USWTDB unique turbine identifier."
+          },
+          {
+            "name": "eia_id",
+            "type": "string",
+            "description": "Plant identifier in the US Energy Information Administration's EIA-860 data, where matched."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State (two-letter postal code)."
+          },
+          {
+            "name": "county",
+            "type": "string",
+            "description": "County."
+          },
+          {
+            "name": "county_fips",
+            "type": "string",
+            "description": "County FIPS code."
+          },
+          {
+            "name": "project",
+            "type": "string",
+            "description": "Wind project name."
+          },
+          {
+            "name": "project_year",
+            "type": "year",
+            "description": "Year the project came online (first year of operation)."
+          },
+          {
+            "name": "project_turbines",
+            "type": "integer",
+            "description": "Number of turbines in the project."
+          },
+          {
+            "name": "project_capacity_mw",
+            "type": "number",
+            "description": "Project capacity. Megawatts."
+          },
+          {
+            "name": "manufacturer",
+            "type": "string",
+            "description": "Turbine manufacturer."
+          },
+          {
+            "name": "model",
+            "type": "string",
+            "description": "Turbine model."
+          },
+          {
+            "name": "capacity_kw",
+            "type": "number",
+            "description": "Turbine rated capacity. Kilowatts."
+          },
+          {
+            "name": "hub_height_m",
+            "type": "number",
+            "description": "Hub height. Metres."
+          },
+          {
+            "name": "rotor_diameter_m",
+            "type": "number",
+            "description": "Rotor diameter. Metres."
+          },
+          {
+            "name": "rotor_swept_area_m2",
+            "type": "number",
+            "description": "Rotor swept area. Square metres."
+          },
+          {
+            "name": "total_height_m",
+            "type": "number",
+            "description": "Height to the tip of the blade at its highest. Metres."
+          },
+          {
+            "name": "retrofit",
+            "type": "boolean",
+            "description": "true if the turbine has been partially retrofitted (repowered)."
+          },
+          {
+            "name": "retrofit_year",
+            "type": "year",
+            "description": "Year of the retrofit."
+          },
+          {
+            "name": "offshore",
+            "type": "boolean",
+            "description": "true for offshore turbines."
+          },
+          {
+            "name": "attribute_confidence",
+            "type": "integer",
+            "description": "USWTDB confidence in the turbine's attributes: 1 none, 2 partial, 3 full."
+          },
+          {
+            "name": "location_confidence",
+            "type": "integer",
+            "description": "USWTDB confidence in the location: 1 none, 2 partial, 3 full."
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude (decimal degrees, WGS84)."
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude (decimal degrees, WGS84)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "us-wind-turbines-by-year",
+      "path": "data/us-wind-turbines-by-year.csv",
+      "title": "US wind turbines by the year their project came online: count, capacity and average size",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year the project came online."
+          },
+          {
+            "name": "turbines",
+            "type": "integer",
+            "description": "Turbines in projects that came online that year (still in the database)."
+          },
+          {
+            "name": "capacity_mw",
+            "type": "number",
+            "description": "Their total capacity, where known. Megawatts."
+          },
+          {
+            "name": "mean_capacity_kw",
+            "type": "number",
+            "description": "Average turbine capacity, where known. Kilowatts."
+          },
+          {
+            "name": "mean_hub_height_m",
+            "type": "number",
+            "description": "Average hub height, where known. Metres."
+          },
+          {
+            "name": "mean_rotor_diameter_m",
+            "type": "number",
+            "description": "Average rotor diameter, where known. Metres."
+          },
+          {
+            "name": "offshore_turbines",
+            "type": "integer",
+            "description": "Of which offshore."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "turbine-size",
+      "title": "New US wind turbines are more than two and a half times as powerful as in 2005",
+      "description": "Average capacity of wind turbines with a known capacity in US projects by the year the project came online, kilowatts, 2000 to the latest full year (USWTDB). The latest year is left out while it is incomplete. Offshore turbines lift the 2025 average (land-based turbines alone averaged 3.8 MW).",
+      "resources": [
+        "us-wind-turbines-by-year"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "latest"
+              }
+            ]
+          },
+          {
+            "filter": "datum.yr >= 2000 && datum.yr < datum.latest"
+          },
+          {
+            "calculate": "toNumber(datum.mean_capacity_kw)/1000",
+            "as": "mw"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "ordinal",
+            "axis": {
+              "title": null,
+              "labelAngle": 0,
+              "values": [
+                2000,
+                2005,
+                2010,
+                2015,
+                2020,
+                2025
+              ]
+            }
+          },
+          "y": {
+            "field": "mw",
+            "type": "quantitative",
+            "axis": {
+              "title": "Average turbine capacity (megawatts)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "type": "ordinal",
+              "title": "Project year"
+            },
+            {
+              "field": "mw",
+              "type": "quantitative",
+              "format": ".2f",
+              "title": "Average capacity (MW)"
+            },
+            {
+              "field": "turbines",
+              "type": "quantitative",
+              "format": ",",
+              "title": "Turbines that year (all)"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

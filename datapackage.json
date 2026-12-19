@@ -222,7 +222,7 @@
     {
       "name": "turbine-size",
       "title": "New US wind turbines are more than two and a half times as powerful as in 2005",
-      "description": "Average capacity of wind turbines with a known capacity in US projects by the year the project came online, kilowatts, 2000 to the latest full year (USWTDB). The latest year is left out while it is incomplete. Offshore turbines lift the 2025 average (land-based turbines alone averaged 3.8 MW).",
+      "description": "Average capacity of wind turbines with a known capacity in US projects by the year the project came online, megawatts, 2000 to the latest full year (USWTDB). The latest year is left out while it is incomplete. Offshore turbines lift the 2025 average (land-based turbines alone averaged 3.8 MW).",
       "resources": [
         "us-wind-turbines-by-year"
       ],
